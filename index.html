@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplex Digital - Finch Ultra Deluxe</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#000;color:#fff;overflow-x:hidden;}
+
+/* Fundo partículas */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+canvas{display:block;}
+
+/* Header */
+header{text-align:center;padding:120px 20px;position:relative;}
+header h1{font-size:4em;color:#FFD700;text-shadow:0 0 20px #FFD700,0 0 40px #FFC300;}
+header .typed-text{font-size:1.6em;color:#FFD700;display:block;margin-top:20px;text-shadow:0 0 15px #FFD700;}
+
+/* Contador */
+.contador{text-align:center;margin:30px 0;font-size:2em;color:#FF5733;font-weight:bold;text-shadow:0 0 15px #FF5733;animation:neonPulse 1.5s infinite alternate;}
+@keyframes neonPulse{0%{text-shadow:0 0 15px #FF5733}100%{text-shadow:0 0 35px #FF5733}}
+
+/* CTA */
+.cta-container{text-align:center;margin:40px 0;}
+.cta{display:inline-block;padding:20px 45px;background:#FFD700;color:#000;border-radius:50px;font-weight:bold;text-decoration:none;font-size:1.3em;margin:10px;box-shadow:0 0 30px #FFD700,0 0 60px #FFC300;transition:transform 0.3s,box-shadow 0.3s;animation:neonPulse 1.5s infinite alternate;}
+.cta:hover{transform:scale(1.15);box-shadow:0 0 60px #FFC300,0 0 90px #FFD700;}
+
+/* Botão WhatsApp flutuante */
+.whatsapp{position:fixed;bottom:25px;right:25px;z-index:1000;background:#25D366;color:white;border-radius:50px;padding:18px 22px;font-size:1.2em;text-decoration:none;box-shadow:0 0 30px #25D366,0 0 60px #128C7E;transition:transform 0.3s;display:flex;align-items:center;gap:10px;animation:whatsappPulse 1.5s infinite alternate;}
+.whatsapp:hover{transform:scale(1.2);}
+@keyframes whatsappPulse{0%{box-shadow:0 0 30px #25D366,0 0 60px #128C7E}100%{box-shadow:0 0 60px #25D366,0 0 100px #128C7E}}
+
+/* Container */
+.container{max-width:1200px;margin:40px auto;padding:0 20px;position:relative;}
+
+/* Categoria */
+.categoria-title{font-size:2.5em;color:#FFD700;margin-bottom:25px;border-left:6px solid #FFD700;padding-left:12px;text-shadow:0 0 20px #FFD700;opacity:0;transform:translateX(-50px);transition:all 0.8s ease;}
+.categoria-title.visible{opacity:1;transform:translateX(0);}
+
+/* Vitrine */
+.vitrine{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-bottom:50px;perspective:1200px;}
+.card{background:#111;border-radius:20px;padding:35px;text-align:center;box-shadow:0 0 30px rgba(255,215,0,0.3),0 15px 40px rgba(255,215,0,0.2);transition:transform 0.3s,box-shadow 0.3s,border 0.3s;position:relative;opacity:0;transform:translateY(30px);animation:slideUp 0.8s forwards;transform-style: preserve-3d;border:2px solid rgba(255,215,0,0.2);}
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.3s;}
+.card:nth-child(4){animation-delay:0.4s;}
+.card:nth-child(5){animation-delay:0.5s;}
+.card:nth-child(6){animation-delay:0.6s;}
+.card:nth-child(7){animation-delay:0.7s;}
+.card:nth-child(8){animation-delay:0.8s;}
+@keyframes slideUp{to{opacity:1;transform:translateY(0);}}
+
+/* Tilt Hover 3D */
+.card:hover{transform:scale(1.05) rotateX(5deg) rotateY(5deg);box-shadow:0 0 50px #FFD700,0 0 90px #FFC300;border:2px solid #FFD700;}
+.card i{font-size:3em;margin-bottom:15px;display:block;color:#FFD700;text-shadow:0 0 15px #FFD700;}
+.card h3{color:#FFD700;font-size:1.5em;margin-bottom:12px;text-shadow:0 0 15px #FFD700;}
+.card p{font-size:1em;line-height:1.5;margin-bottom:10px;}
+.card .price{font-size:1.2em;font-weight:bold;color:#FF5733;margin-bottom:10px;}
+.card .btn-whatsapp{display:inline-block;padding:10px 20px;background:#25D366;color:#fff;border-radius:30px;text-decoration:none;font-weight:bold;transition:transform 0.3s,box-shadow 0.3s;}
+.card .btn-whatsapp:hover{transform:scale(1.1);box-shadow:0 0 20px #25D366,0 0 40px #128C7E;}
+
+/* Badge */
+.badge{position:absolute;top:15px;right:15px;background:#FF5733;color:white;font-size:0.85em;padding:6px 12px;border-radius:20px;font-weight:bold;animation:badgeBounce 1.2s infinite;}
+@keyframes badgeBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* Stats */
+.stats{display:flex;justify-content:center;gap:60px;margin-bottom:50px;text-align:center;flex-wrap:wrap;}
+.stat{font-size:2.2em;color:#FFD700;font-weight:bold;text-shadow:0 0 30px #FFD700;opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+.stat.visible{opacity:1;transform:translateY(0);}
+.stat-label{font-size:1em;color:#fff;margin-top:5px;}
+
+/* Depoimentos */
+.depoimentos{background:#111;padding:60px 20px;border-radius:20px;box-shadow:0 20px 40px rgba(255,215,0,0.1);margin-bottom:50px;overflow:hidden;position:relative;}
+.depoimentos h2{text-align:center;color:#FFD700;margin-bottom:35px;font-size:2em;text-shadow:0 0 20px #FFD700;opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+.depoimentos h2.visible{opacity:1;transform:translateY(0);}
+.depoimentos-container{display:flex;transition:transform 0.5s ease;}
+.depoimento{min-width:100%;text-align:center;font-style:italic;font-size:1.1em;padding:0 10px;opacity:0;animation:fadeInDep 1s forwards;}
+@keyframes fadeInDep{to{opacity:1;}}
+
+.slider-buttons{text-align:center;margin-top:25px;}
+.slider-buttons button{background:#FFD700;border:none;padding:10px 15px;color:#000;margin:0 5px;border-radius:50px;cursor:pointer;transition:background 0.3s;font-size:1em;}
+.slider-buttons button:hover{background:#FFC300;}
+
+</style>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<h1>Aplex Digital</h1>
+<span class="typed-text" id="typed"></span>
+</header>
+
+<div class="contador" id="contador">Oferta limitada: 00d 00h 10m 00s</div>
+
+<div class="cta-container">
+<a class="cta" href="#produtos">Ver Pacotes & Serviços</a>
+</div>
+
+<a href="https://wa.me/556992318347?text=Quero%20falar%20com%20o%20Time%20da%20Aplex" target="_blank" class="whatsapp">
+📲 Falar com o Time da Aplex
+</a>
+
+<div class="container" id="produtos">
+<h2 class="categoria-title">Pacote Completo de Produtos Digitais</h2>
+<div class="vitrine">
+<div class="card"><div class="badge">Mais Vendido</div><i class="material-icons">school</i><h3>Aplex Play</h3><p>Curso de Marketing Digital do zero ao avançado.</p><div class="price">R$32,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20produto%20Aplex%20Play" target="_blank">Quero este produto</a></div>
+
+<div class="card"><i class="material-icons">rocket_launch</i><h3>Aplex Boost</h3><p>Funil pronto com automações, e-mails e scripts.</p><div class="price">R$99,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20produto%20Aplex%20Boost" target="_blank">Quero este produto</a></div>
+
+<div class="card"><div class="badge">Novo</div><i class="material-icons">menu_book</i><h3>E-book “O Código da Venda Online”</h3><p>Estratégias rápidas para começar sem gastar muito.</p><div class="price">R$19,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20produto%20E-book" target="_blank">Quero este produto</a></div>
+
+<div class="card"><i class="material-icons">workspace_premium</i><h3>Mentoria Aplex Gold</h3><p>1:1 com foco em crescimento e faturamento rápido.</p><div class="price">R$259,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20produto%20Mentoria" target="_blank">Quero este produto</a></div>
+</div>
+
+<h2 class="categoria-title">Serviços Digitais</h2>
+<div class="vitrine">
+<div class="card"><i class="material-icons">trending_up</i><h3>Gestão de Tráfego Pago</h3><p>Meta/Google Ads para aumentar suas vendas.</p><div class="price">R$289,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20serviço%20Tráfego" target="_blank">Quero este serviço</a></div>
+
+<div class="card"><i class="material-icons">web</i><h3>Criação de Páginas + Copy</h3><p>Páginas persuasivas para conversão máxima.</p><div class="price">R$475,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20serviço%20Páginas" target="_blank">Quero este serviço</a></div>
+
+<div class="card"><i class="material-icons">photo_library</i><h3>Gestão de Redes Sociais</h3><p>Engajamento e identidade visual profissional.</p><div class="price">R$354,90</div><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20serviço%20Redes" target="_blank">Quero este serviço</a></div>
+
+<div class="card"><i class="material-icons">campaign</i><h3>Lançamento de Infoprodutos</h3><p>30% do faturamento do lançamento.</p><a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20serviço%20Lançamento" target="_blank">Quero este serviço</a></div>
+</div>
+
+<!-- Bônus Pagos -->
+<h2 class="categoria-title">Bônus Premium</h2>
+<div class="vitrine">
+  <div class="card">
+    <i class="material-icons">emoji_events</i>
+    <h3>Bônus Estratégia Avançada</h3>
+    <p>Guia completo para alavancar vendas online rapidamente.</p>
+    <div class="price">R$49,90</div>
+    <a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20Bônus%20Estratégia%20Avançada" target="_blank">Quero este bônus</a>
+  </div>
+  <div class="card">
+    <i class="material-icons">auto_graph</i>
+    <h3>Bônus Automação de Vendas</h3>
+    <p>Templates e scripts para automatizar processos de vendas.</p>
+    <div class="price">R$79,90</div>
+    <a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20Bônus%20Automação" target="_blank">Quero este bônus</a>
+  </div>
+  <div class="card">
+    <i class="material-icons">bolt</i>
+    <h3>Bônus Turbo Conversão</h3>
+    <p>Dicas e técnicas para aumentar conversão de páginas e funis.</p>
+    <div class="price">R$59,90</div>
+    <a class="btn-whatsapp" href="https://wa.me/556992318347?text=Quero%20este%20Bônus%20Turbo%20Conversão" target="_blank">Quero este bônus</a>
+  </div>
+</div>
+
+
+<div class="stats">
+<div class="stat"><div id="alunos">0</div><div class="stat-label">Alunos Satisfeitos</div></div>
+<div class="stat"><div id="clientes">0</div><div class="stat-label">Clientes Atendidos</div></div>
+<div class="stat"><div id="faturamento">0</div><div class="stat-label">Faturamento (R$)</div></div>
+</div>
+
+<div class="depoimentos">
+<h2>Depoimentos de Alunos e Clientes</h2>
+<div class="depoimentos-container" id="depoimentos-container">
+<div class="depoimento">"O curso Aplex Play mudou completamente meu negócio! Faturei 3x mais em apenas 30 dias." - Lucas M.</div>
+<div class="depoimento">"A mentoria Aplex Gold é incrível! Aprendi estratégias que não encontraria em nenhum outro lugar." - Mariana R.</div>
+<div class="depoimento">"Os serviços de tráfego e página de vendas realmente convertem. Recomendo demais!" - Felipe S.</div>
+</div>
+<div class="slider-buttons">
+<button onclick="prevDepoimento()">&#10094;</button>
+<button onclick="nextDepoimento()">&#10095;</button>
+</div>
+</div>
+</div>
+
+
+
+<footer>
+© 2025 Aplex Digital | Conquiste resultados reais online 🚀
+</footer>
+
+<script>
+// Contador regressivo
+const countdown=document.getElementById('contador');let timeLeft=10*60;setInterval(()=>{let minutes=Math.floor(timeLeft/60);let seconds=timeLeft%60;let hours=Math.floor(minutes/60);let days=Math.floor(hours/24);hours%=24;minutes%=60;countdown.textContent=`Oferta limitada: ${days}d ${hours.toString().padStart(2,'0')}h ${minutes.toString().padStart(2,'0')}m ${seconds.toString().padStart(2,'0')}s`;if(timeLeft<=0){countdown.textContent="Oferta encerrada!";}timeLeft--;},1000);
+
+// Typed Header
+const typedEl=document.getElementById('typed');const text="Transforme seu negócio digital com estratégias ultra premium…";let charIndex=0;function typeWriter(){if(charIndex<text.length){typedEl.textContent+=text.charAt(charIndex);charIndex++;setTimeout(typeWriter,80);}}typeWriter();
+
+// Depoimentos
+const container=document.getElementById('depoimentos-container');let index=0;function showDepoimento(i){container.style.transform=`translateX(-${i*100}%)`;}function nextDepoimento(){index=(index+1)%3;showDepoimento(index);}function prevDepoimento(){index=(index+2)%3;showDepoimento(index);}setInterval(nextDepoimento,5000);
+
+// Números animados
+function animateValue(id,start,end,duration){let obj=document.getElementById(id);let range=end-start;let current=start;let increment=end>start?1:-1;let stepTime=Math.abs(Math.floor(duration/range));let timer=setInterval(function(){current+=increment;obj.textContent=current.toLocaleString();if(current==end){clearInterval(timer);}},stepTime);}
+animateValue("alunos",0,1200,2000);animateValue("clientes",0,350,2000);animateValue("faturamento",0,100000,2000);
+
+// Scroll animations
+const titles=document.querySelectorAll('.categoria-title,.depoimentos h2,.stat');window.addEventListener('scroll',()=>{titles.forEach(el=>{const rect=el.getBoundingClientRect();if(rect.top<window.innerHeight-100){el.classList.add('visible');}});});
+
+// Partículas
+const canvas=document.getElementById('particles');const ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;const particlesArray=[];class Particle{constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+1;this.speedX=Math.random()*1-0.5;this.speedY=Math.random()*1-0.5;}update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x>canvas.width)this.x=0;if(this.x<0)this.x=canvas.width;if(this.y>canvas.height)this.y=0;if(this.y<0)this.y=canvas.height;}draw(){ctx.fillStyle='rgba(255,215,0,0.8)';ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();}}function initParticles(){for(let i=0;i<150;i++){particlesArray.push(new Particle());}}function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particlesArray.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animateParticles);}initParticles();animateParticles();window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
